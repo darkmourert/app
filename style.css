@@ -1,0 +1,92 @@
+/* --- FUNDAMENTOS: LOW PROFILE CARBON --- */
+body { 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+    background: #09090a; 
+    padding: 20px; 
+    display: flex; 
+    justify-content: center; 
+    margin: 0; 
+    color: #e1e1e6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.app-container { 
+    background: #121214; 
+    border: 1px solid #202024;
+    border-radius: 14px; 
+    box-shadow: 0 12px 48px rgba(0,0,0,0.5); 
+    width: 100%; 
+    max-width: 440px; 
+    min-height: 660px; 
+    display: flex; 
+    flex-direction: column; 
+    position: relative; 
+    overflow: hidden; 
+}
+
+/* --- TELA DE AUTENTICAÇÃO --- */
+#telaLogin { padding: 70px 25px 25px 25px; text-align: center; }
+.fit-brand { margin-bottom: 40px; }
+.logo-icon { color: #00b37e; font-size: 26px; display: block; margin-bottom: 12px; }
+#telaLogin h2 { font-size: 24px; font-weight: 700; color: #ffffff; margin: 0 0 6px 0; letter-spacing: -0.5px; }
+#telaLogin p { color: #7c7c8a; font-size: 13px; margin: 0; }
+.erro-texto { color: #f75a68; font-size: 13px; margin-top: 15px; font-weight: 600; }
+
+/* --- BARRA E IDENTIFICADORES DE STATUS --- */
+.header { background: #121214; color: #ffffff; padding: 20px 20px 8px 20px; text-align: left; font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
+.status-bar { background: #121214; display: flex; justify-content: space-between; padding: 0 20px 15px 20px; font-size: 11px; color: #7c7c8a; border-bottom: 1px solid #202024; }
+.tela { padding: 20px; flex: 1; display: none; overflow-y: auto; }
+.ativa { display: block; animation: smoothView 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ENTRADAS E FORMULÁRIOS */
+input, select { width: 100%; padding: 13px; margin: 6px 0; border-radius: 6px; border: 1px solid #29292e; background: #202024; color: #ffffff; box-sizing: border-box; font-size: 13px; }
+input:focus, select:focus { border-color: #00b37e; outline: none; }
+.input-grupo-horizontal { display: flex; gap: 8px; }
+
+/* --- GRADE ORGANIZACIONAL DE BOTÕES --- */
+.grade-botoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+.btn-fit { font-family: inherit; padding: 11px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; border: none; transition: background-color 0.2s, transform 0.1s; box-sizing: border-box; }
+.btn-fit:active { transform: scale(0.98); }
+
+.btn-principal { background: #00b37e; color: #ffffff; grid-column: span 2; }
+.btn-principal:hover { background: #00875f; }
+.btn-secundario { background: #29292e; color: #c4c4cc; }
+.btn-secundario:hover { background: #323238; }
+.btn-util { background: #202024; color: #e1e1e6; border: 1px solid #29292e; width: 100%; font-size: 12px; margin-top: 8px; }
+.btn-util:hover { background: #29292e; }
+
+.btn-perigo { background: #29292e; color: #f75a68; border: 1px solid rgba(247,90,104,0.15); }
+.btn-perigo:hover { background: #f75a68; color: #ffffff; }
+.btn-logout { background: #121214; color: #7c7c8a; border: 1px solid #29292e; }
+
+/* --- CARDS DOS MODULOS MULTI-APPS --- */
+.modulo-card { background: #202024; border-radius: 8px; padding: 14px; margin-bottom: 14px; border: 1px solid #29292e; }
+.modulo-card h4 { margin: 0 0 10px 0; font-size: 11px; color: #8d8d99; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+.resultado-box-clean { margin-top: 10px; font-size: 13px; font-weight: 600; color: #00b37e; text-align: center; background: #121214; padding: 10px; border-radius: 4px; }
+.cronometro-digital { font-size: 34px; font-weight: 700; text-align: center; color: #ffffff; margin: 8px 0; font-variant-numeric: tabular-nums; }
+
+/* MONITORAMENTO DE AGUA */
+.status-agua { font-size: 13px; font-weight: 600; text-align: center; margin-bottom: 8px; color: #ffffff; }
+.progresso-container { background: #121214; height: 6px; border-radius: 3px; width: 100%; overflow: hidden; margin-bottom: 10px; }
+.progresso-barra { background: #00b37e; width: 0%; height: 100%; transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* --- RENDERIZAÇÃO DA LISTA DE METAS LIVRES --- */
+ul { list-style: none; padding: 0; margin-top: 15px; }
+li { background: #202024; padding: 12px 14px; margin-bottom: 8px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-left: 4px solid #29292e; animation: entry 0.2s ease-out; }
+li.prioridade-maxima { border-left-color: #f75a68 !important; background: #1c1416; }
+.categoria { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #121214; color: #8d8d99; }
+
+/* REGRAS DE CORES PARA AS NOVAS CATEGORIAS */
+li[data-cat="Treino"] { border-left-color: #00b37e; }       
+li[data-cat="Estudos"] { border-left-color: #38bdf8; }      
+li[data-cat="Personalizado"] { border-left-color: #e9d5ff; } 
+
+.config-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #202024; font-size: 13px; color: #c4c4cc; }
+
+/* --- BARRA DE NAVEGAÇÃO COMPACTADA PARA 6 ITENS --- */
+.nav-bar { display: flex; border-top: 1px solid #202024; background: #121214; }
+.nav-item { flex: 1; text-align: center; padding: 14px 0; cursor: pointer; font-weight: 600; color: #7c7c8a; font-size: 10px; transition: color 0.15s; letter-spacing: -0.2px; }
+.nav-item.ativo { color: #00b37e; background: #121214; border-bottom: 2px solid #00b37e; }
+
+@keyframes smoothView { from { opacity: 0; transform: scale(0.99); } to { opacity: 1; transform: scale(1); } }
+@keyframes entry { from { opacity: 0; transform: translateX(-5px); } to { opacity: 1; transform: translateX(0); } }

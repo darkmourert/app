@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="app-container">
+    
+    <!-- TELA DE AUTENTICAÇÃO INTEGRADA (Senha padrão: batata) -->
+    <div id="telaLogin" class="tela ativa">
+        <div class="fit-brand">
+            <span class="logo-icon">◼</span>
+            <h2>NEXUS_CORE // v5.0</h2>
+            <p>Insira a chave do perfil para sincronização global</p>
+        </div>
+        <input type="password" id="senhaAcesso" placeholder="Chave de Acesso">
+        <button class="btn-fit btn-principal" onclick="validarSenha()">SINCRONIZAR PERFIL</button>
+        <div id="erroSenha" class="erro-texto"></div>
+    </div>
+    
+    <!-- CABEÇALHOS GLOBAIS DA INTERFACE (PÓS-LOGIN) -->
+    <div class="header" id="tituloHeader" style="display: none;">DASHBOARD // DIÁRIO</div>
+    <div class="status-bar" id="statusBar" style="display: none;">
+        <span>Perfil: Foco Ativo</span>
+        <span id="contadorMetas">Registros: 0</span>
+    </div>
+    
+    <!-- ABA 1: GERENCIADOR CENTRAL DE METAS LIVRES -->
+    <div id="telaMetas" class="tela">
+        <div class="input-group">
+            <input type="text" id="inputMeta" placeholder="Defina sua meta livre ou desafio...">
+            <select id="selectCategoria">
+                <option value="Treino">💪 Registro de Treino</option>
+                <option value="Estudos">📚 Registro de Estudos</option>
+                <option value="Personalizado">⚙️ Meta Personalizada</option>
+            </select>
+        </div>
+        
+        <div class="grade-botoes">
+            <button class="btn-fit btn-principal" onclick="adicionarMeta()">Gravar Meta</button>
+            <button class="btn-fit btn-secundario" onclick="concluirUltima()">Apagar Última</button>
+            <button class="btn-fit btn-secundario" onclick="marcarImportante()">Prioridade Máxima</button>
+        </div>
+        <ul id="listaMetas"></ul>
+    </div>
+
+    <!-- ABA 2: HUB DE MINI-APPS DE ESTUDOS (NOVA ABA) -->
+    <div id="telaEstudos" class="tela">
+        <!-- MINI-APP A: TEMPORIZADOR POMODORO -->
+        <div class="modulo-card">
+            <h4>⏱️ TEMPORIZADOR POMODORO CYCLE</h4>
+            <div id="pomodoroExibicao" class="cronometro-digital">25:00</div>
+            <div class="grade-botoes">
+                <button class="btn-fit btn-util" onclick="controlarPomodoro('iniciar')">Iniciar Foco</button>
+                <button class="btn-fit btn-util" onclick="controlarPomodoro('pausar')">Pausar</button>
+                <button class="btn-fit btn-util" onclick="controlarPomodoro('resetar')">Resetar</button>
+            </div>
+        </div>
+
+        <!-- MINI-APP B: DISTRIBUIDOR DE CRONOGRAMA DE HORAS -->
+        <div class="modulo-card">
+            <h4>📊 PLANEJADOR DE ESTUDO PRO</h4>
+            <input type="number" id="totalHorasEstudo" placeholder="Total de horas que pode estudar hoje">
+            <button class="btn-fit btn-util" onclick="calcularGradeEstudos()">Dividir Tempo Ideal</button>
+            <div id="resultadoGradeEstudos" class="resultado-box-clean" style="font-size: 12px; text-align: left; line-height: 1.5;">Defina seu tempo disponível.</div>
+        </div>
+    </div>
+
+    <!-- ABA 3: FLASHCARDS E MEMORIZAÇÃO -->
+    <div id="telaCards" class="tela">
+        <div class="modulo-card">
+            <h4>🃏 GERADOR DE FLASHCARDS ATIVOS</h4>
+            <input type="text" id="cardPergunta" placeholder="Pergunta ou termo (Frente do card)">
+            <input type="text" id="cardResposta" placeholder="Resposta explicativa (Verso do card)">
+            <button class="btn-fit btn-util" onclick="criarFlashcard()">Adicionar à Memória</button>
+        </div>
+
+        <div id="containerFlashcardVisivel" class="modulo-card" style="display: none; text-align: center;">
+            <div id="exibicaoFrenteCard" style="font-size: 15px; font-weight: bold; margin-bottom: 15px; color: #ffffff;"></div>
+            <div id="exibicaoVersoCard" style="font-size: 14px; color: #38bdf8; margin-bottom: 15px; display: none;"></div>
+            <div class="grade-botoes">
+                <button class="btn-fit btn-util" onclick="revelarRespostaCard()">Revelar Verso</button>
+                <button class="btn-fit btn-util" onclick="proximoFlashcard()">Próximo Card</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABA 4: FERRAMENTAS DE SUPORTE FIT (MANTIDO E SIMPLIFICADO) -->
+    <div id="telaTreino" class="tela">
+        <div class="modulo-card">
+            <h4>⚡ GERADOR DE TREINO RÁPIDO (WOD)</h4>
+            <div id="treinoGeradoBox" class="resultado-box-clean">Nenhum treino gerado.</div>
+            <button class="btn-fit btn-util" onclick="gerarTreinoWOD()">Gerar Rotina do Dia</button>
+        </div>
+
+        <div class="modulo-card">
+            <h4>💧 MONITOR DE HIDRATAÇÃO DIÁRIA</h4>
+            <div id="statusAgua" class="status-agua">Meta: 0 / 3000 ml</div>
+            <div class="progresso-container">
+                <div id="barraProgressoAgua" class="progresso-barra"></div>
+            </div>
+            <div class="grade-botoes">
+                <button class="btn-fit btn-util" onclick="adicionarAgua(250)">+ 250ml</button>
+                <button class="btn-fit btn-util" onclick="adicionarAgua(500)">+ 500ml</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABA 5: BIOMETRIA (ANALYTICS) -->
+    <div id="telaMetricas" class="tela">
+        <div class="modulo-card">
+            <h4>📊 ANÁLISE DE ÍNDICE DE MASSA CORPORAL</h4>
+            <div class="input-grupo-horizontal">
+                <input type="number" id="imcPeso" placeholder="Peso (kg)" step="0.1">
+                <input type="number" id="imcAltura" placeholder="Altura (ex: 1.75)" step="0.01">
+            </div>
+            <button class="btn-fit btn-util" onclick="calcularIMC()">Calcular IMC Nível</button>
+            <div id="resultadoIMC" class="resultado-box-clean">Aguardando biometria...</div>
+        </div>
+    </div>
+
+    <!-- ABA 6: TERMINAL DE AJUSTES (ROOT) -->
+    <div id="telaConfig" class="tela">
+        <h3>CONFIGURAÇÕES DO DISPOSITIVO</h3>
+        <div class="config-item">
+            <span>Sincronização Cloud Ativa</span>
+            <input type="checkbox" style="width: auto;" checked>
+        </div>
+        <div class="config-item">
+            <span>Alertas de Foco e Treino</span>
+            <input type="checkbox" style="width: auto;" checked>
+        </div>
+        
+        <h3 style="margin-top: 30px; color: #e1e1e6;">SISTEMA</h3>
+        <div class="grade-botoes">
+            <button class="btn-fit btn-perigo" onclick="limparTodasMetas()">Wipe System (Reset Geral)</button>
+            <button class="btn-fit btn-logout" onclick="fazerLogout()">Encerrar Sessão</button>
+        </div>
+    </div>
+
+    <!-- PAINEL DE NAVEGAÇÃO INFERIOR COMPACTO (6 ABAS ADAPTADAS) -->
+    <div class="nav-bar" id="barraNav" style="display: none;">
+        <div class="nav-item ativo" id="btnNavMetas" onclick="mudarTela('metas')">Metas</div>
+        <div class="nav-item" id="btnNavEstudos" onclick="mudarTela('estudos')">Estudo</div>
+        <div class="nav-item" id="btnNavCards" onclick="mudarTela('cards')">Cards</div>
+        <div class="nav-item" id="btnNavTreino" onclick="mudarTela('treino')">Corpo</div>
+        <div class="nav-item" id="btnNavMetricas" onclick="mudarTela('metricas')">Métrica</div>
+        <div class="nav-item" id="btnNavConfig" onclick="mudarTela('config')">Ajuste</div>
+    </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
